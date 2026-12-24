@@ -1,0 +1,35 @@
+# World Assets & Sample Data License
+
+Copyright (c) 2026 Locus Engine Authors
+
+Locus Engine uses a **split non-commercial license** with clear boundaries between **source code** and **world assets / sample data**:
+
+## 1. Source Code (`PolyForm-Noncommercial-1.0.0`)
+
+Unless otherwise stated, all source code in this repository — including the engine (`engine/src/**`, `engine/studio/**`, `engine/web/**`, `engine/mac/**`, `engine/test/**`, `engine/fixtures/**`), build/config files, and the **HTML/CSS/JS viewer code** inside `demo/zhedu-replay.html` — is licensed under the **PolyForm Noncommercial License 1.0.0** ([LICENSE](./LICENSE)).
+
+## 2. World Assets & Sample Data (`CC BY-NC-SA 4.0`)
+
+The following world definitions, world knowledge catalogs, sample lore, and recorded replay datasets are licensed under the **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (`CC BY-NC-SA 4.0`)** license:
+
+- `engine/worlds/**` — sample world definitions (including `zhedu-v2.json`)
+- `engine/knowledge/**` — world knowledge authority, catalogs, and sample canon excerpts (`authority.json`, `catalog.json`, `canon/**`)
+- Embedded replay dataset inside `demo/zhedu-replay.html` — the sanitized Zhedu world/session replay data embedded within the replay page (while the page's HTML/CSS/JS viewer logic itself is covered by the Code License above)
+
+### Summary of CC BY-NC-SA 4.0
+
+You are free to:
+- **Share** — copy and redistribute the material in any medium or format.
+- **Adapt** — remix, transform, and build upon the material.
+
+Under the following terms:
+- **Attribution** — You must give appropriate credit, provide a link to the license, and indicate if changes were made.
+- **NonCommercial** — You may not use the material for commercial purposes.
+- **ShareAlike** — If you remix, transform, or build upon the material, you must distribute your contributions under the same license as the original.
+- **No additional restrictions** — You may not apply legal terms or technological measures that legally restrict others from doing anything the license permits.
+
+Full legal code: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+## 3. Commercial Licensing
+
+This project is **Source-Available (Non-Commercial)**, not OSI-certified open source. If you are interested in commercial licensing of Locus Engine or its world assets, please contact the maintainers via GitHub Issues or Discussions.

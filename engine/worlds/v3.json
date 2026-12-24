@@ -1,0 +1,338 @@
+{
+  "testOnly": true,
+  "version": "v3",
+  "entities": [
+    {
+      "kind": "World",
+      "id": "demo",
+      "schemaVersion": "1.1",
+      "clock": 0,
+      "calendar": "demo",
+      "root": "yard",
+      "contentVersion": 3,
+      "ruleVersion": 1,
+      "canon": "0000000000000000000000000000000000000000",
+      "seed": 1
+    },
+    {
+      "kind": "Location",
+      "id": "yard",
+      "name": "收布院",
+      "schemaVersion": "1.1",
+      "environment": {
+        "state": "UNKNOWN"
+      }
+    },
+    {
+      "kind": "Location",
+      "id": "market",
+      "name": "街左集场",
+      "schemaVersion": "1.1",
+      "environment": {
+        "state": "UNKNOWN"
+      }
+    },
+    {
+      "kind": "Actor",
+      "id": "he",
+      "name": "何叔",
+      "location": "yard",
+      "schemaVersion": "1.1",
+      "body": {
+        "state": "UNKNOWN"
+      },
+      "skills": [],
+      "goals": [],
+      "schedule": []
+    },
+    {
+      "kind": "Actor",
+      "id": "zhou",
+      "name": "周掌柜",
+      "location": "market",
+      "schemaVersion": "1.1",
+      "body": {
+        "state": "UNKNOWN"
+      },
+      "skills": [],
+      "goals": [],
+      "schedule": []
+    },
+    {
+      "kind": "Actor",
+      "id": "visitor",
+      "name": "来人",
+      "location": "yard",
+      "schemaVersion": "1.1",
+      "body": {
+        "state": "UNKNOWN"
+      },
+      "skills": [],
+      "goals": [],
+      "schedule": []
+    },
+    {
+      "kind": "Route",
+      "id": "path",
+      "schemaVersion": "1.1",
+      "from": "yard",
+      "to": "market",
+      "distanceCm": 800,
+      "seconds": 10,
+      "condition": "clear",
+      "cost": 0,
+      "discovery": "visible"
+    },
+    {
+      "kind": "Route",
+      "id": "return",
+      "schemaVersion": "1.1",
+      "from": "market",
+      "to": "yard",
+      "distanceCm": 800,
+      "seconds": 10,
+      "condition": "clear",
+      "cost": 0,
+      "discovery": "visible"
+    },
+    {
+      "kind": "Item",
+      "id": "cloth",
+      "schemaVersion": "1.1",
+      "type": "bundle",
+      "quantity": 3,
+      "owner": "he",
+      "holder": "he",
+      "grams": 100,
+      "quality": 40
+    },
+    {
+      "kind": "Event",
+      "id": "bell",
+      "schemaVersion": "1.1",
+      "actors": [
+        "visitor"
+      ],
+      "condition": "always",
+      "priority": 1,
+      "phase": "PLANNED",
+      "effects": [],
+      "local": {
+        "actor": "visitor",
+        "location": "yard",
+        "actions": [
+          "MOVE",
+          "WAIT",
+          "BUY",
+          "PICKUP"
+        ],
+        "remaining": 4
+      }
+    },
+    {
+      "kind": "Item",
+      "id": "parcel",
+      "schemaVersion": "1.1",
+      "type": "parcel",
+      "quantity": 1,
+      "owner": "visitor",
+      "holder": "he",
+      "grams": 50,
+      "quality": 50
+    },
+    {
+      "kind": "Item",
+      "schemaVersion": "1.1",
+      "id": "shipment",
+      "type": "cargo",
+      "quantity": 3,
+      "owner": "zhou",
+      "holder": "visitor",
+      "grams": 10,
+      "quality": 50
+    }
+  ],
+  "economy": {
+    "accounts": [
+      {
+        "actor": "visitor",
+        "coins": 12,
+        "capacityGrams": 250
+      },
+      {
+        "actor": "he",
+        "coins": 100,
+        "capacityGrams": 500
+      },
+      {
+        "actor": "zhou",
+        "coins": 80,
+        "capacityGrams": 500
+      }
+    ],
+    "offers": [
+      {
+        "recipient": "visitor",
+        "holder": "he",
+        "item": "cloth",
+        "label": "布",
+        "price": 5,
+        "seconds": 5
+      },
+      {
+        "recipient": "visitor",
+        "holder": "he",
+        "item": "parcel",
+        "label": "包袱",
+        "price": 0,
+        "seconds": 1
+      },
+      {
+        "recipient": "zhou",
+        "holder": "visitor",
+        "item": "shipment",
+        "label": "代送的小包",
+        "price": 2,
+        "seconds": 2
+      }
+    ]
+  },
+  "cues": {
+    "places": [
+      {
+        "location": "yard",
+        "text": "你站在收布院。敞开的院门外就是街左集场。"
+      },
+      {
+        "location": "market",
+        "text": "你站在街左集场。摊棚间传来叫卖声，回头能看见收布院。"
+      }
+    ],
+    "sounds": [
+      {
+        "event": "bell",
+        "text": "院外响起一阵铃声。"
+      }
+    ]
+  },
+  "story": {
+    "persona": "你在收布院收布记账，说话朴实简短。认得街左集场的周掌柜，但不清楚小包里装的具体是什么。只谈亲历或确知的事情。",
+    "speaker": "he",
+    "alias": "大叔",
+    "intro": "一个鬓角花白的大叔站在檐下。",
+    "stock": "cloth",
+    "stockText": "他身旁放着布捆。",
+    "labels": [
+      {
+        "type": "bundle",
+        "label": "布"
+      },
+      {
+        "type": "parcel",
+        "label": "包袱"
+      },
+      {
+        "type": "cargo",
+        "label": "代送的小包",
+        "detail": "油纸扎绳的小包，外贴墨字木签，写着：镇外脚行托付，送往街左集场周记染坊周掌柜亲收，点清付脚钱。"
+      }
+    ],
+    "facts": [
+      {
+        "id": "welcome",
+        "introducesName": true,
+        "topic": "LOCAL_AREA",
+        "line": "大叔说：“街坊都叫我何叔。院门出去就是街左集场，集场东头是周记染坊。”"
+      },
+      {
+        "id": "sale",
+        "topic": "LOCAL_AREA",
+        "after": "welcome",
+        "requiresStock": true,
+        "line": "何叔说：“这布一捆五文。要买的话，告诉我拿几捆。”"
+      },
+      {
+        "id": "labor",
+        "topic": "WORK",
+        "line": "大叔摇摇头：“我这儿眼下不用短工。”"
+      },
+      {
+        "id": "dock",
+        "topic": "WORK",
+        "after": "labor",
+        "line": "大叔说：“我见过河埠那边临时雇人搬货。今天还招不招，我可说不准。”"
+      }
+    ],
+    "cast": [
+      {
+        "speaker": "zhou",
+        "delivery": {
+          "item": "shipment",
+          "before": {
+            "context": "镇外脚行托送的染材小包还没收齐。",
+            "lines": [{"fact":"zhou-name","line":"掌柜抬眼笑道：“免贵姓周。你手里的油纸小包，可是镇外脚行托你捎来的？”"}]
+          },
+          "after": {
+            "context": "镇外脚行托送的染材小包已经全部收齐，脚钱已付。",
+            "lines": [{"fact":"zhou-name","line":"掌柜笑道：“免贵姓周。小包都收齐了，多谢你跑这一趟。”"}]
+          }
+        },
+        "alias": "染坊掌柜",
+        "intro": "摊棚东头一位袖口沾着靛青的掌柜正翻看账本。",
+        "persona": "你在街左集场经营周记染坊，精明干练但讲信用。知道些河埠和集场近况。只谈亲历或确知的事情。",
+        "facts": [
+          {
+            "id": "zhou-name",
+            "introducesName": true,
+            "topic": "LOCAL_AREA",
+            "line": "掌柜抬眼笑道：“免贵姓周，这摊后头就是周记染坊。”"
+          },
+          {
+            "id": "zhou-market",
+            "topic": "LOCAL_AREA",
+            "after": "zhou-name",
+            "line": "周掌柜说：“集场北口往东就是河埠。前两天来了两条外地货船，听说在找熟门熟路的跑腿人。”"
+          },
+          {
+            "id": "zhou-work",
+            "topic": "WORK",
+            "line": "掌柜摆摆手：“染坊里人手够用，不过常有往河埠和镇外捎东西的零活。”"
+          },
+          {
+            "id": "zhou-dock",
+            "topic": "WORK",
+            "after": "zhou-work",
+            "line": "周掌柜压低声音：“河埠新到的船主好像在打听一批旧布样，你要是闲着，回头可以去河埠边瞧瞧。”"
+          }
+        ]
+      }
+    ],
+    "frontiers": [
+      {
+        "id": "frontier-shipment-delivered",
+        "on": "DELIVER",
+        "target": "shipment",
+        "note": "已开始向街左集场周掌柜交付代送小包，可据本局履历补全镇外脚行来历、周掌柜后续委托或河埠新人物与事件。"
+      },
+      {
+        "id": "frontier-dock-rumor",
+        "on": "TALK_FACT",
+        "target": "zhou-dock",
+        "note": "降临者已从周掌柜处听闻河埠船主与旧布样风声，可在河埠方向补充即将遇见的人物与事件。"
+      }
+    ]
+  },
+  "profiles": [
+    {
+      "id": "visitor",
+      "name": "阿青",
+      "coins": 12
+    },
+    {
+      "id": "traveler",
+      "name": "阿禾",
+      "coins": 18
+    }
+  ],
+  "slot": "visitor"
+}

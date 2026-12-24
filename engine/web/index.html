@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>行旅录 · Locus</title>
+  <link rel="stylesheet" href="/style.css" />
+  <header>
+    <b>行旅录</b><span>LOCUS　/　ALPHA 0.5</span
+    ><button id="refresh">刷新</button>
+  </header>
+  <main>
+    <aside>
+      <section>
+        <h2 id="heading">我的旅程</h2>
+        <div id="runs"></div>
+        <form id="create">
+          <label>世界版本<select id="world"></select></label
+          ><label>降临者<select id="profile"></select></label>
+          <button class="primary">新建旅程</button
+          ><button id="reset" type="button" hidden>从头再来，保留旧局</button>
+        </form>
+      </section>
+      <section id="self" hidden>
+        <h2>随身</h2>
+        <p id="condition"></p>
+        <p id="bag"></p>
+      </section>
+      <section id="memo" hidden>
+        <h2>降临者手记</h2><ol id="exploration"></ol><details><summary>听到的提议</summary><small>仅记录当时的建议，不代表已执行或仍然有效。</small><ol id="notebook"></ol></details>
+        <textarea
+          id="note"
+          rows="4"
+          maxlength="4000"
+          placeholder="只有自己可见"
+        ></textarea
+        ><button id="save">保存手记</button>
+      </section>
+    </aside>
+    <article>
+      <div class="hero">
+        <svg viewBox="0 0 280 135" aria-hidden="true">
+          <circle cx="203" cy="44" r="31" fill="#db815c" />
+          <path fill="#94aaa0" d="M0 108 85 50 119 72 156 38 255 111Z" />
+          <path fill="#63847a" d="M50 118 137 65 164 81 212 57 280 98V135H50" />
+          <path fill="#c7b591" d="M72 104h205v31H72z" />
+          <path fill="#eddabb" d="M115 73h95v55h-95z M214 97h66v38h-66z" />
+          <path
+            fill="#224f49"
+            d="M87 75q30-5 46-31h56q11 20 41 31l-10 6H99z M198 100q24-8 31-22h42l9 13v12h-77z M149 92h26v36h-26z M116 76h6v54h-6z M204 76h6v54h-6z M245 110h18v25h-18z"
+          />
+          <path
+            fill="#355f53"
+            d="M0 135q86-20 137-8l101 8Z M61 130l9-71 5 68z"
+          />
+          <g fill="#487363">
+            <circle cx="54" cy="67" r="19" />
+            <circle cx="73" cy="46" r="22" />
+            <circle cx="85" cy="67" r="20" />
+          </g>
+        </svg>
+        <small id="kicker">隔离试玩 · 本机</small>
+        <h1 id="title">初来此地</h1>
+        <p id="scene">选择一位降临者，开始一段旅程。也可以从已有记录继续。</p>
+      </div>
+      <div id="notice" role="status"></div>
+      <button id="retry" hidden>确认上次行动</button>
+      <div id="play" hidden>
+        <h2>亲历</h2>
+        <div id="history" aria-live="polite"></div>
+        <h2 id="choiceTitle">接下来</h2>
+        <div id="choices"></div>
+        <form id="action">
+          <select id="mode" aria-label="输入方式" hidden>
+            <option value="say">说话</option>
+            <option value="act">行动</option>
+          </select>
+          <textarea
+            id="line"
+            rows="2"
+            placeholder="自由输入或通用指令"
+            autocomplete="off"
+            maxlength="500"
+            required
+          ></textarea
+          ><button class="primary">行动</button>
+        </form>
+        <div id="feedback" role="status"></div>
+        <details>
+          <summary>通用指令格式</summary>
+          <p>
+            观察 · 查看 物品 · 前往 地点 · 等待 秒数 · 交谈 称谓 附近或工作 ·
+            购买 物品 数量 总预算 · 取回 物品 数量 · 交付 物品 数量 · 打工 月数
+          </p>
+          <p>参数间用空格分隔。其他自由描述会先记下，随后续进展回应。</p>
+        </details>
+      </div>
+      <section id="monitor" hidden>
+        <small id="sync"></small>
+<details open><summary>探索进度 · 拓扑图</summary><small>绿方块已到访，蓝圆已交谈，橙框为当前位置。实线连接地点，虚线表示人物所在地。进度按已触发问答节点计，含后续层级，不含自由交谈。</small><label class="mapZoom"><input type="checkbox"> 放大查看细节（可横向滚动）</label><div id="progressMap"></div></details>
+        <details open><summary>书房审阅 · 本局候选</summary><div id="readingReview"></div></details>
+        <section id="wm" hidden></section>
+<details id="atlas"><summary>世界知识库　·　天理编纂</summary>
+<small>本局作者候选 · 仅观察者可见 · 未写入原典</small>
+<div id="shelves"></div><div id="subdirs"></div><form id="atlasForm"><input id="aq" maxlength="80" placeholder="查找地区、年代或条目"><button>查找</button></form>
+<div id="atlasStats"></div><div id="articles"></div>
+<div class="pages"><button id="aprev">上一页</button><button id="anext">下一页</button></div>
+<h3>最近十批 · 取材与用量</h3><div id="traces"></div>
+</details>
+<h2>天理执行记录</h2>
+        <div id="trace"></div>
+        <section id="local" hidden><h2>地方近况</h2><small>已听条数仅统计初始线索。人物说过的话不会自动改变现状。</small><div id="matters"></div></section>
+        <h2>触发与进度</h2>
+        <div id="triggers"></div>
+      </section>
+      <section id="inspect" hidden><h2>玩家所见 · 最近在前</h2><div id="journey"></div></section>
+      <div id="pulse" role="status" hidden></div>
+    </article>
+  </main>
+  <script src="/app.js" type="module"></script>
+</html>

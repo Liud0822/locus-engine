@@ -1,0 +1,257 @@
+{
+  "testOnly": true,
+  "version": "v1",
+  "entities": [
+    {
+      "kind": "World",
+      "id": "demo",
+      "schemaVersion": "1.1",
+      "clock": 0,
+      "calendar": "demo",
+      "root": "yard",
+      "contentVersion": 1,
+      "ruleVersion": 1,
+      "canon": "0000000000000000000000000000000000000000",
+      "seed": 1
+    },
+    {
+      "kind": "Location",
+      "id": "yard",
+      "name": "收布院",
+      "schemaVersion": "1.1",
+      "environment": {
+        "state": "UNKNOWN"
+      }
+    },
+    {
+      "kind": "Location",
+      "id": "market",
+      "name": "街左集场",
+      "schemaVersion": "1.1",
+      "environment": {
+        "state": "UNKNOWN"
+      }
+    },
+    {
+      "kind": "Actor",
+      "id": "he",
+      "name": "何叔",
+      "location": "yard",
+      "schemaVersion": "1.1",
+      "body": {
+        "state": "UNKNOWN"
+      },
+      "skills": [],
+      "goals": [],
+      "schedule": []
+    },
+    {
+      "kind": "Actor",
+      "id": "visitor",
+      "name": "来人",
+      "location": "yard",
+      "schemaVersion": "1.1",
+      "body": {
+        "state": "UNKNOWN"
+      },
+      "skills": [],
+      "goals": [],
+      "schedule": []
+    },
+    {
+      "kind": "Route",
+      "id": "path",
+      "schemaVersion": "1.1",
+      "from": "yard",
+      "to": "market",
+      "distanceCm": 800,
+      "seconds": 10,
+      "condition": "clear",
+      "cost": 0,
+      "discovery": "visible"
+    },
+    {
+      "kind": "Item",
+      "id": "cloth",
+      "schemaVersion": "1.1",
+      "type": "bundle",
+      "quantity": 3,
+      "owner": "he",
+      "holder": "he",
+      "grams": 100,
+      "quality": 40
+    },
+    {
+      "kind": "Event",
+      "id": "bell",
+      "schemaVersion": "1.1",
+      "actors": [
+        "visitor"
+      ],
+      "condition": "always",
+      "priority": 1,
+      "phase": "PLANNED",
+      "effects": [],
+      "local": {
+        "actor": "visitor",
+        "location": "yard",
+        "actions": [
+          "MOVE",
+          "WAIT",
+          "BUY",
+          "PICKUP"
+        ],
+        "remaining": 4
+      }
+    },
+    {
+      "kind": "Item",
+      "id": "parcel",
+      "schemaVersion": "1.1",
+      "type": "parcel",
+      "quantity": 1,
+      "owner": "visitor",
+      "holder": "he",
+      "grams": 50,
+      "quality": 50
+    },
+    {
+      "kind": "Route",
+      "id": "return",
+      "schemaVersion": "1.1",
+      "from": "market",
+      "to": "yard",
+      "distanceCm": 800,
+      "seconds": 10,
+      "condition": "clear",
+      "cost": 0,
+      "discovery": "visible"
+    },
+    {
+      "kind": "Item",
+      "schemaVersion": "1.1",
+      "id": "shipment",
+      "type": "cargo",
+      "quantity": 3,
+      "owner": "he",
+      "holder": "visitor",
+      "grams": 10,
+      "quality": 50
+    }
+  ],
+  "economy": {
+    "accounts": [
+      {
+        "actor": "visitor",
+        "coins": 12,
+        "capacityGrams": 250
+      },
+      {
+        "actor": "he",
+        "coins": 100,
+        "capacityGrams": 500
+      }
+    ],
+    "offers": [
+      {
+        "recipient": "visitor",
+        "holder": "he",
+        "item": "cloth",
+        "label": "布",
+        "price": 5,
+        "seconds": 5
+      },
+      {
+        "recipient": "visitor",
+        "holder": "he",
+        "item": "parcel",
+        "label": "包袱",
+        "price": 0,
+        "seconds": 1
+      }
+    ]
+  },
+  "cues": {
+    "places": [
+      {
+        "location": "yard",
+        "text": "你站在收布院。敞开的院门外就是街左集场。"
+      },
+      {
+        "location": "market",
+        "text": "你站在街左集场。摊棚间传来叫卖声，回头能看见收布院。"
+      }
+    ],
+    "sounds": [
+      {
+        "event": "bell",
+        "text": "院外响起一阵铃声。"
+      }
+    ]
+  },
+  "story": {
+    "persona": "你在收布院做事，说话朴实简短。只谈亲历或确知的事情。",
+    "speaker": "he",
+    "alias": "大叔",
+    "intro": "一个鬓角花白的大叔站在檐下。",
+    "stock": "cloth",
+    "stockText": "他身旁放着布捆。",
+    "labels": [
+      {
+        "type": "bundle",
+        "label": "布"
+      },
+      {
+        "type": "parcel",
+        "label": "包袱"
+      },
+      {
+        "type": "cargo",
+        "label": "代送的小包"
+      }
+    ],
+    "facts": [
+      {
+        "id": "welcome",
+        "introducesName": true,
+        "topic": "LOCAL_AREA",
+        "line": "大叔说：“街坊都叫我何叔。院门出去就是街左集场。”"
+      },
+      {
+        "id": "sale",
+        "topic": "LOCAL_AREA",
+        "after": "welcome",
+        "requiresStock": true,
+        "line": "何叔说：“这布一捆五文。要买的话，告诉我拿几捆。”"
+      },
+      {
+        "id": "labor",
+        "topic": "WORK",
+        "line": "大叔摇摇头：“我这儿眼下不用短工。”"
+      }
+    ]
+  },
+  "profiles": [
+    {
+      "id": "visitor",
+      "name": "阿青",
+      "coins": 12
+    },
+    {
+      "id": "traveler",
+      "name": "阿禾",
+      "coins": 18
+    }
+  ],
+  "work": {
+    "worker": "visitor",
+    "employer": "he",
+    "shipment": "shipment",
+    "location": "yard",
+    "months": 3,
+    "wage": 10,
+    "board": 2,
+    "expected": 3
+  },
+  "slot": "visitor"
+}

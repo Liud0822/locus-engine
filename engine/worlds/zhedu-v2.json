@@ -1,0 +1,1397 @@
+{
+  "testOnly": true,
+  "version": "zhedu-v2",
+  "slot": "visitor",
+  "profiles": [
+    {
+      "id": "visitor",
+      "name": "阿青",
+      "coins": 8
+    },
+    {
+      "id": "traveler",
+      "name": "阿禾",
+      "coins": 8
+    }
+  ],
+  "entities": [
+    {
+      "kind": "World",
+      "id": "zhedu",
+      "schemaVersion": "1.1",
+      "clock": 0,
+      "calendar": "rupture",
+      "root": "west-road",
+      "contentVersion": 1,
+      "ruleVersion": 1,
+      "canon": "0000000000000000000000000000000000000000",
+      "seed": 420
+    },
+    {
+      "kind": "Location",
+      "id": "west-road",
+      "schemaVersion": "1.1",
+      "name": "镇西旧道",
+      "environment": {
+        "state": "UNKNOWN"
+      }
+    },
+    {
+      "kind": "Location",
+      "id": "rest-yard",
+      "schemaVersion": "1.1",
+      "name": "西口歇脚院",
+      "environment": {
+        "state": "UNKNOWN"
+      }
+    },
+    {
+      "kind": "Location",
+      "id": "stone-shed",
+      "schemaVersion": "1.1",
+      "name": "石作棚",
+      "environment": {
+        "state": "UNKNOWN"
+      }
+    },
+    {
+      "kind": "Location",
+      "id": "bench",
+      "schemaVersion": "1.1",
+      "name": "棚外料桌",
+      "environment": {
+        "state": "UNKNOWN"
+      }
+    },
+    {
+      "kind": "Location",
+      "id": "road-shelter",
+      "schemaVersion": "1.1",
+      "name": "路边棚",
+      "environment": {
+        "state": "UNKNOWN"
+      }
+    },
+    {
+      "kind": "Location",
+      "id": "field-path",
+      "schemaVersion": "1.1",
+      "name": "南边菜地路口",
+      "environment": {
+        "state": "UNKNOWN"
+      }
+    },
+    {
+      "kind": "Actor",
+      "id": "visitor",
+      "schemaVersion": "1.1",
+      "name": "来人",
+      "location": "west-road",
+      "body": {
+        "state": "UNKNOWN"
+      },
+      "skills": [],
+      "goals": [],
+      "schedule": []
+    },
+    {
+      "kind": "Actor",
+      "id": "kerui",
+      "schemaVersion": "1.1",
+      "name": "柯芮",
+      "location": "rest-yard",
+      "body": {
+        "state": "UNKNOWN"
+      },
+      "skills": [],
+      "goals": [],
+      "schedule": []
+    },
+    {
+      "kind": "Actor",
+      "id": "luocen",
+      "schemaVersion": "1.1",
+      "name": "洛岑",
+      "location": "stone-shed",
+      "body": {
+        "state": "UNKNOWN"
+      },
+      "skills": [],
+      "goals": [],
+      "schedule": []
+    },
+    {
+      "kind": "Actor",
+      "id": "fulan",
+      "schemaVersion": "1.1",
+      "name": "芙岚",
+      "location": "bench",
+      "body": {
+        "state": "UNKNOWN"
+      },
+      "skills": [],
+      "goals": [],
+      "schedule": []
+    },
+    {
+      "kind": "Actor",
+      "id": "saien",
+      "schemaVersion": "1.1",
+      "name": "塞恩",
+      "location": "road-shelter",
+      "body": {
+        "state": "UNKNOWN"
+      },
+      "skills": [],
+      "goals": [],
+      "schedule": []
+    },
+    {
+      "kind": "Actor",
+      "id": "nawei",
+      "schemaVersion": "1.1",
+      "name": "娜苇",
+      "location": "field-path",
+      "body": {
+        "state": "UNKNOWN"
+      },
+      "skills": [],
+      "goals": [],
+      "schedule": []
+    },
+    {
+      "kind": "Route",
+      "id": "west-road-to-rest-yard",
+      "schemaVersion": "1.1",
+      "from": "west-road",
+      "to": "rest-yard",
+      "distanceCm": 3500,
+      "seconds": 20,
+      "condition": "clear",
+      "cost": 0,
+      "discovery": "visible"
+    },
+    {
+      "kind": "Route",
+      "id": "rest-yard-to-west-road",
+      "schemaVersion": "1.1",
+      "from": "rest-yard",
+      "to": "west-road",
+      "distanceCm": 3500,
+      "seconds": 20,
+      "condition": "clear",
+      "cost": 0,
+      "discovery": "visible"
+    },
+    {
+      "kind": "Route",
+      "id": "west-road-to-road-shelter",
+      "schemaVersion": "1.1",
+      "from": "west-road",
+      "to": "road-shelter",
+      "distanceCm": 1800,
+      "seconds": 12,
+      "condition": "clear",
+      "cost": 0,
+      "discovery": "visible"
+    },
+    {
+      "kind": "Route",
+      "id": "road-shelter-to-west-road",
+      "schemaVersion": "1.1",
+      "from": "road-shelter",
+      "to": "west-road",
+      "distanceCm": 1800,
+      "seconds": 12,
+      "condition": "clear",
+      "cost": 0,
+      "discovery": "visible"
+    },
+    {
+      "kind": "Route",
+      "id": "west-road-to-field-path",
+      "schemaVersion": "1.1",
+      "from": "west-road",
+      "to": "field-path",
+      "distanceCm": 4500,
+      "seconds": 30,
+      "condition": "clear",
+      "cost": 0,
+      "discovery": "visible"
+    },
+    {
+      "kind": "Route",
+      "id": "field-path-to-west-road",
+      "schemaVersion": "1.1",
+      "from": "field-path",
+      "to": "west-road",
+      "distanceCm": 4500,
+      "seconds": 30,
+      "condition": "clear",
+      "cost": 0,
+      "discovery": "visible"
+    },
+    {
+      "kind": "Route",
+      "id": "rest-yard-to-road-shelter",
+      "schemaVersion": "1.1",
+      "from": "rest-yard",
+      "to": "road-shelter",
+      "distanceCm": 2300,
+      "seconds": 15,
+      "condition": "clear",
+      "cost": 0,
+      "discovery": "visible"
+    },
+    {
+      "kind": "Route",
+      "id": "road-shelter-to-rest-yard",
+      "schemaVersion": "1.1",
+      "from": "road-shelter",
+      "to": "rest-yard",
+      "distanceCm": 2300,
+      "seconds": 15,
+      "condition": "clear",
+      "cost": 0,
+      "discovery": "visible"
+    },
+    {
+      "kind": "Route",
+      "id": "rest-yard-to-stone-shed",
+      "schemaVersion": "1.1",
+      "from": "rest-yard",
+      "to": "stone-shed",
+      "distanceCm": 1000,
+      "seconds": 8,
+      "condition": "clear",
+      "cost": 0,
+      "discovery": "visible"
+    },
+    {
+      "kind": "Route",
+      "id": "stone-shed-to-rest-yard",
+      "schemaVersion": "1.1",
+      "from": "stone-shed",
+      "to": "rest-yard",
+      "distanceCm": 1000,
+      "seconds": 8,
+      "condition": "clear",
+      "cost": 0,
+      "discovery": "visible"
+    },
+    {
+      "kind": "Route",
+      "id": "stone-shed-to-bench",
+      "schemaVersion": "1.1",
+      "from": "stone-shed",
+      "to": "bench",
+      "distanceCm": 500,
+      "seconds": 5,
+      "condition": "clear",
+      "cost": 0,
+      "discovery": "visible"
+    },
+    {
+      "kind": "Route",
+      "id": "bench-to-stone-shed",
+      "schemaVersion": "1.1",
+      "from": "bench",
+      "to": "stone-shed",
+      "distanceCm": 500,
+      "seconds": 5,
+      "condition": "clear",
+      "cost": 0,
+      "discovery": "visible"
+    },
+    {
+      "kind": "Item",
+      "id": "wedges",
+      "schemaVersion": "1.1",
+      "type": "wedges",
+      "quantity": 1,
+      "owner": "fulan",
+      "holder": "fulan",
+      "grams": 160,
+      "quality": 70
+    },
+    {
+      "kind": "Item",
+      "id": "road-sketch",
+      "schemaVersion": "1.1",
+      "type": "sketch",
+      "quantity": 1,
+      "owner": "saien",
+      "holder": "saien",
+      "grams": 15,
+      "quality": 60
+    },
+    {
+      "kind": "Location",
+      "id": "tea",
+      "schemaVersion": "1.1",
+      "name": "西口茶摊",
+      "environment": {
+        "state": "UNKNOWN"
+      }
+    },
+    {
+      "kind": "Actor",
+      "id": "xupo",
+      "schemaVersion": "1.1",
+      "name": "许婆",
+      "location": "tea",
+      "body": {
+        "state": "UNKNOWN"
+      },
+      "skills": [],
+      "goals": [],
+      "schedule": []
+    },
+    {
+      "kind": "Location",
+      "id": "ferry",
+      "schemaVersion": "1.1",
+      "name": "北岸石渡",
+      "environment": {
+        "state": "UNKNOWN"
+      }
+    },
+    {
+      "kind": "Actor",
+      "id": "moxun",
+      "schemaVersion": "1.1",
+      "name": "莫旬",
+      "location": "ferry",
+      "body": {
+        "state": "UNKNOWN"
+      },
+      "skills": [],
+      "goals": [],
+      "schedule": []
+    },
+    {
+      "kind": "Location",
+      "id": "ledger",
+      "schemaVersion": "1.1",
+      "name": "采石场账棚",
+      "environment": {
+        "state": "UNKNOWN"
+      }
+    },
+    {
+      "kind": "Actor",
+      "id": "yanhe",
+      "schemaVersion": "1.1",
+      "name": "严河",
+      "location": "ledger",
+      "body": {
+        "state": "UNKNOWN"
+      },
+      "skills": [],
+      "goals": [],
+      "schedule": []
+    },
+    {
+      "kind": "Location",
+      "id": "yard",
+      "schemaVersion": "1.1",
+      "name": "北岸料坪",
+      "environment": {
+        "state": "UNKNOWN"
+      }
+    },
+    {
+      "kind": "Actor",
+      "id": "baiyu",
+      "schemaVersion": "1.1",
+      "name": "柏余",
+      "location": "yard",
+      "body": {
+        "state": "UNKNOWN"
+      },
+      "skills": [],
+      "goals": [],
+      "schedule": []
+    },
+    {
+      "kind": "Location",
+      "id": "steps",
+      "schemaVersion": "1.1",
+      "name": "老渡口石阶",
+      "environment": {
+        "state": "UNKNOWN"
+      }
+    },
+    {
+      "kind": "Actor",
+      "id": "guangbo",
+      "schemaVersion": "1.1",
+      "name": "广伯",
+      "location": "steps",
+      "body": {
+        "state": "UNKNOWN"
+      },
+      "skills": [],
+      "goals": [],
+      "schedule": []
+    },
+    {
+      "kind": "Route",
+      "id": "rest-yard-to-tea",
+      "schemaVersion": "1.1",
+      "from": "rest-yard",
+      "to": "tea",
+      "distanceCm": 3000,
+      "seconds": 20,
+      "condition": "clear",
+      "cost": 0,
+      "discovery": "visible"
+    },
+    {
+      "kind": "Route",
+      "id": "tea-to-rest-yard",
+      "schemaVersion": "1.1",
+      "from": "tea",
+      "to": "rest-yard",
+      "distanceCm": 3000,
+      "seconds": 20,
+      "condition": "clear",
+      "cost": 0,
+      "discovery": "visible"
+    },
+    {
+      "kind": "Route",
+      "id": "tea-to-road-shelter",
+      "schemaVersion": "1.1",
+      "from": "tea",
+      "to": "road-shelter",
+      "distanceCm": 3000,
+      "seconds": 20,
+      "condition": "clear",
+      "cost": 0,
+      "discovery": "visible"
+    },
+    {
+      "kind": "Route",
+      "id": "road-shelter-to-tea",
+      "schemaVersion": "1.1",
+      "from": "road-shelter",
+      "to": "tea",
+      "distanceCm": 3000,
+      "seconds": 20,
+      "condition": "clear",
+      "cost": 0,
+      "discovery": "visible"
+    },
+    {
+      "kind": "Route",
+      "id": "stone-shed-to-ferry",
+      "schemaVersion": "1.1",
+      "from": "stone-shed",
+      "to": "ferry",
+      "distanceCm": 3000,
+      "seconds": 20,
+      "condition": "clear",
+      "cost": 0,
+      "discovery": "visible"
+    },
+    {
+      "kind": "Route",
+      "id": "ferry-to-stone-shed",
+      "schemaVersion": "1.1",
+      "from": "ferry",
+      "to": "stone-shed",
+      "distanceCm": 3000,
+      "seconds": 20,
+      "condition": "clear",
+      "cost": 0,
+      "discovery": "visible"
+    },
+    {
+      "kind": "Route",
+      "id": "ferry-to-ledger",
+      "schemaVersion": "1.1",
+      "from": "ferry",
+      "to": "ledger",
+      "distanceCm": 3000,
+      "seconds": 20,
+      "condition": "clear",
+      "cost": 0,
+      "discovery": "visible"
+    },
+    {
+      "kind": "Route",
+      "id": "ledger-to-ferry",
+      "schemaVersion": "1.1",
+      "from": "ledger",
+      "to": "ferry",
+      "distanceCm": 3000,
+      "seconds": 20,
+      "condition": "clear",
+      "cost": 0,
+      "discovery": "visible"
+    },
+    {
+      "kind": "Route",
+      "id": "ledger-to-yard",
+      "schemaVersion": "1.1",
+      "from": "ledger",
+      "to": "yard",
+      "distanceCm": 3000,
+      "seconds": 20,
+      "condition": "clear",
+      "cost": 0,
+      "discovery": "visible"
+    },
+    {
+      "kind": "Route",
+      "id": "yard-to-ledger",
+      "schemaVersion": "1.1",
+      "from": "yard",
+      "to": "ledger",
+      "distanceCm": 3000,
+      "seconds": 20,
+      "condition": "clear",
+      "cost": 0,
+      "discovery": "visible"
+    },
+    {
+      "kind": "Route",
+      "id": "ferry-to-steps",
+      "schemaVersion": "1.1",
+      "from": "ferry",
+      "to": "steps",
+      "distanceCm": 3000,
+      "seconds": 20,
+      "condition": "clear",
+      "cost": 0,
+      "discovery": "visible"
+    },
+    {
+      "kind": "Route",
+      "id": "steps-to-ferry",
+      "schemaVersion": "1.1",
+      "from": "steps",
+      "to": "ferry",
+      "distanceCm": 3000,
+      "seconds": 20,
+      "condition": "clear",
+      "cost": 0,
+      "discovery": "visible"
+    }
+  ],
+  "economy": {
+    "accounts": [
+      {
+        "actor": "visitor",
+        "coins": 8,
+        "capacityGrams": 2000
+      },
+      {
+        "actor": "kerui",
+        "coins": 32,
+        "capacityGrams": 5000
+      },
+      {
+        "actor": "luocen",
+        "coins": 18,
+        "capacityGrams": 5000
+      },
+      {
+        "actor": "fulan",
+        "coins": 6,
+        "capacityGrams": 5000
+      },
+      {
+        "actor": "saien",
+        "coins": 10,
+        "capacityGrams": 5000
+      },
+      {
+        "actor": "nawei",
+        "coins": 12,
+        "capacityGrams": 5000
+      },
+      {
+        "actor": "xupo",
+        "coins": 8,
+        "capacityGrams": 5000
+      },
+      {
+        "actor": "moxun",
+        "coins": 8,
+        "capacityGrams": 5000
+      },
+      {
+        "actor": "yanhe",
+        "coins": 8,
+        "capacityGrams": 5000
+      },
+      {
+        "actor": "baiyu",
+        "coins": 8,
+        "capacityGrams": 5000
+      },
+      {
+        "actor": "guangbo",
+        "coins": 8,
+        "capacityGrams": 5000
+      }
+    ],
+    "offers": [
+      {
+        "recipient": "visitor",
+        "holder": "fulan",
+        "item": "wedges",
+        "label": "木楔包",
+        "price": 4,
+        "seconds": 2
+      },
+      {
+        "recipient": "kerui",
+        "holder": "visitor",
+        "item": "wedges",
+        "label": "木楔包",
+        "price": 6,
+        "seconds": 2
+      },
+      {
+        "recipient": "visitor",
+        "holder": "saien",
+        "item": "road-sketch",
+        "label": "西口简图",
+        "price": 2,
+        "seconds": 2
+      }
+    ]
+  },
+  "cues": {
+    "places": [
+      {
+        "location": "west-road",
+        "text": "脚下是向东伸展的旧道，墙缝长着草，北面传来车轮碾过石面的声音。远处是低矮的房舍，小路向南穿过菜地。你穿着和行人相似的衣服，想不起从前在这里生活过。"
+      },
+      {
+        "location": "rest-yard",
+        "text": "院门敞开，檐下有几只木凳。门边的矮石墙等待修缮，另一侧的小木栏有些松动。"
+      },
+      {
+        "location": "stone-shed",
+        "text": "棚前放着两块待处理的石料，其中一块已经断开，断面有一道深色斜纹，外侧还有褪浅的粉笔线。另一块外形相近，仍然完整。棚外几步有料桌。棚北有桥通往北岸石渡。"
+      },
+      {
+        "location": "bench",
+        "text": "罩布下是一张磨旧的工作桌，摆着工具和零散木料。几步之外是石作棚。"
+      },
+      {
+        "location": "road-shelter",
+        "text": "路边有供来往车马停歇的小棚。木桩旁靠着一辆空手车，车上没有货物。"
+      },
+      {
+        "location": "field-path",
+        "text": "小路沿菜地边缘伸展，田里有整齐的菜畦，路口放着一只装满青菜的篮子。引水沟下段积了泥叶，水从一侧慢慢流过。"
+      },
+      {
+        "location": "tea",
+        "text": "炉盖轻颤，两张长凳一阴一晒。菜饼摞在布下，小路两头是歇脚院和路边棚。"
+      },
+      {
+        "location": "ferry",
+        "text": "桥从南岸石作棚那头跨过岑河。北岸石车成列，木牌挂在车辕上。沿水有旧阶，向里是账棚。"
+      },
+      {
+        "location": "ledger",
+        "text": "干泥封住了旧料簿的书角。退回的几件毛石另堆在棚外，穿过去就是料坪。"
+      },
+      {
+        "location": "yard",
+        "text": "碎石分架码好，下层有两片各带半个凿眼。旁边一筐碎屑，还没过筛。"
+      },
+      {
+        "location": "steps",
+        "text": "铁环下有一道深色水线。几条浅痕被磨得很圆，旁边一排细直线却棱角分明。"
+      }
+    ],
+    "sounds": []
+  },
+  "story": {
+    "speaker": "fulan",
+    "alias": "年轻女子",
+    "intro": "料桌旁一位年轻女子正把细木料收成一捆。",
+    "persona": "你叫芙岚，20岁，洛岑的女儿，帮父亲整理石料、记录订单，也做简单木活。想多了解其他行当。你能讲自己的见闻，不知道父亲如何判断石材内部，不替他人承诺工作。",
+    "facts": [
+      {
+        "id": "fulan-name",
+        "topic": "LOCAL_AREA",
+        "line": "年轻女子说：“我叫芙岚。棚里的石匠是我父亲洛岑，我在这张桌上记件数，也做些小木活。”",
+        "introducesName": true,
+        "question": "请问怎么称呼？"
+      },
+      {
+        "id": "fulan-sale",
+        "topic": "LOCAL_AREA",
+        "line": "芙岚指着木楔包：“一包里有两枚木楔，四文一包。柯芮院里的木栏就用得上，愿意的话可以接过去。”",
+        "after": "fulan-name",
+        "requiresStock": true,
+        "question": "桌上的木楔怎么卖？"
+      },
+      {
+        "id": "fulan-local",
+        "topic": "LOCAL_AREA",
+        "line": "芙岚说：“柯芮的歇脚院就在石作棚另一边。附近常有来往的脚车，但镇里的大宗生意我没经手。”",
+        "after": "fulan-name",
+        "question": "这附近常有什么人来？"
+      },
+      {
+        "id": "fulan-mark",
+        "topic": "WORK",
+        "line": "年轻女子说：“昨天我在棚边记料，亲眼见父亲先在一块外表没有明显裂缝的石头上划了粉线，后来试开，断面果然正沿着那里裂开。”",
+        "question": "昨天你看到石匠做了什么？"
+      },
+      {
+        "id": "fulan-uncertain",
+        "topic": "WORK",
+        "line": "她说：“我记得他先划线，后来才试开。具体怎么看出来的，我不会，也没有把握说每次都准。”",
+        "after": "fulan-mark",
+        "question": "是先划线还是先试开？"
+      },
+      {
+        "id": "letters",
+        "topic": "LOCAL_AREA",
+        "question": "这些账是你自己学着记的？",
+        "line": "“先在边角木片上刻一件一杠。后来车钱和工钱混了，我才学着分两栏。”"
+      },
+      {
+        "id": "future",
+        "topic": "LOCAL_AREA",
+        "question": "要是有空，你还想学什么？",
+        "line": "“学做整把木尺也好，学管整本账也好。我想有一回，人家进棚是来找我的。”"
+      },
+      {
+        "id": "choice",
+        "topic": "LOCAL_AREA",
+        "question": "两样里最难选的是什么？",
+        "line": "“出门学艺，棚里的账谁管？我想先问账棚的严河，能不能匀半天学。还没开口呢。”",
+        "after": "future"
+      },
+      {
+        "id": "pair",
+        "topic": "LOCAL_AREA",
+        "question": "两块试料的来路有记录吗？",
+        "line": "“我这里记着一辆车、两件料。它们在山上挨不挨着，我可没见过。”"
+      }
+    ],
+    "stock": "wedges",
+    "stockText": "桌上有一包用麻线缚好的木楔。",
+    "labels": [
+      {
+        "type": "wedges",
+        "label": "木楔包",
+        "detail": "麻线缚着两枚普通木楔，大小相近，木面有浅色刨痕；没有特殊机关或文字。"
+      },
+      {
+        "type": "sketch",
+        "label": "西口简图",
+        "detail": "手绘小图上，歇脚院和路边棚之间标了茶摊，石作棚北面画着过河的桥。向东的路只画到纸边。"
+      }
+    ],
+    "cast": [
+      {
+        "speaker": "kerui",
+        "alias": "院主",
+        "intro": "一位挽起袖子的妇人正在檐下整理木凳。",
+        "persona": "你叫柯芮，47岁，本地歇脚院经营者。继承房屋，靠住宿、补给和寄车谋生。熟悉附近工匠、供菜农户与过路人的近况。相信明码实价，不替外人担保。过路者能自由选择是否交易。",
+        "facts": [
+          {
+            "id": "kerui-name",
+            "topic": "LOCAL_AREA",
+            "line": "妇人说：“我叫柯芮，这个院子给来往脚车做个歇脚处。你是从西边旧道过来的？”",
+            "introducesName": true,
+            "question": "请问怎么称呼？"
+          },
+          {
+            "id": "kerui-around",
+            "topic": "LOCAL_AREA",
+            "line": "柯芮说：“沿院边小路就是洛岑的石作棚，他女儿芙岚在棚外料桌做些小木活。路边棚还有等货的人。”",
+            "after": "kerui-name",
+            "question": "石作棚和料桌在哪儿？"
+          },
+          {
+            "id": "kerui-outsider",
+            "topic": "LOCAL_AREA",
+            "line": "柯芮说：“外来人能做买卖，也能靠手艺立足。若要在这里长住、置地，规矩就多些。我开院做生意，不管议事会的事。”",
+            "after": "kerui-around",
+            "question": "外来人能在这里落脚吗？"
+          },
+          {
+            "id": "kerui-wedges",
+            "topic": "WORK",
+            "line": "妇人说：“我院边的木栏要垫楔，芙岚那儿原有一包两枚。若你买到了那一包，拿来我按六文结清，四文是木楔钱，两文是跑腿钱。一包收齐就不用再送，不必勉强。”",
+            "question": "木栏需要人帮忙吗？"
+          },
+          {
+            "id": "kerui-repair",
+            "topic": "WORK",
+            "line": "她说：“洛岑本来帮我修墙，木栏归我自个儿收拾。除了这包木楔，眼下没有别的事托陌生人办。”",
+            "after": "kerui-wedges",
+            "question": "修墙也要人手吗？"
+          },
+          {
+            "id": "walls",
+            "topic": "LOCAL_AREA",
+            "question": "这截墙和旧道残墙有什么关系？",
+            "line": "“恢复通路那几年，家里凑了些本地料补院墙。路边那截归谁砌的，我可不敢认。”"
+          },
+          {
+            "id": "rent",
+            "topic": "LOCAL_AREA",
+            "question": "院子是怎么接到你手上的？",
+            "line": "“小时候我只管记车轮印。接了家里的院子才知道，一夜少两辆车，炉上就得省一把柴。”"
+          },
+          {
+            "id": "loss",
+            "topic": "LOCAL_AREA",
+            "question": "打仗时院子还开着吗？",
+            "line": "“开着。几回没等到熟车，房钱收不回，家里还缺人手。谁靠运粮挣过钱，我说不准。”"
+          }
+        ],
+        "delivery": {
+          "item": "wedges",
+          "before": {
+            "context": "木栏要用一包两枚木楔，按六文收齐。",
+            "lines": []
+          },
+          "after": {
+            "context": "木楔已收齐并结清六文，还未修好木栏。",
+            "lines": [
+              {
+                "fact": "kerui-wedges",
+                "line": "柯芮说：“那包木楔已经收齐，六文也结清了。栏还得我自己动手垫。”"
+              },
+              {
+                "fact": "kerui-repair",
+                "line": "她说：“修墙的活归洛岑。木栏归我，眼下没有别的活。”"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "speaker": "luocen",
+        "alias": "石匠",
+        "intro": "一位衣袖带石粉的石匠正对着未断的石料比划。",
+        "persona": "你叫洛岑，48岁，石材工匠，独立拥有工具，不拥有采石场。常在采石场和石作棚工作。女儿芙岚帮你理料、做小木活。认为选石靠经验；只说自己确知的事实，不承诺当前没有安排的工作。",
+        "facts": [
+          {
+            "id": "luocen-name",
+            "topic": "LOCAL_AREA",
+            "line": "石匠说：“洛岑。我们做石料这行，镇北岸有采石场，过河出料；这儿是我处理零活的棚子。”",
+            "introducesName": true,
+            "question": "请问怎么称呼？"
+          },
+          {
+            "id": "luocen-quarry",
+            "topic": "LOCAL_AREA",
+            "line": "洛岑说：“采石场不是我的，得按人家那边的安排取料。棚外料桌归我女儿忙，她有时记得哪块先来的。”",
+            "after": "luocen-name",
+            "question": "采石场是你家的吗？"
+          },
+          {
+            "id": "luocen-skill",
+            "topic": "WORK",
+            "line": "石匠说：“石头有外表，也有里面的纹。表面看着差不多，弄错了可能整块报废。干久了，多半能看出哪些不对劲。”",
+            "question": "选石料有什么讲究？"
+          },
+          {
+            "id": "luocen-crack",
+            "topic": "WORK",
+            "line": "他指着断开的那块石料：“昨天我觉得这块里面有斜纹，先划了线，试开后果然裂在那一带。旁边那块我没试断。不是每回都值得糟蹋石头。”",
+            "after": "luocen-skill",
+            "question": "这块断石上的线是怎么回事？"
+          },
+          {
+            "id": "luocen-limit",
+            "topic": "WORK",
+            "line": "洛岑摇头：“两块石头说明不了多少。我也不知道怎么教人一眼就看出来。你想查明白，就得多看些材料。”",
+            "after": "luocen-crack",
+            "question": "这种眼力能教给别人吗？"
+          },
+          {
+            "id": "bridge",
+            "topic": "LOCAL_AREA",
+            "question": "哪里能看更多断面？",
+            "line": "“从棚北过桥，经过点料的莫旬，账棚后头就是料坪。找柏余，他留着合得上的碎片。”"
+          },
+          {
+            "id": "apprentice",
+            "topic": "LOCAL_AREA",
+            "question": "你刚学手艺时做些什么？",
+            "line": "“给师傅收拾边角料。先学分清哪块是谁的，再学怎么下凿。我闺女管账，比我当年强。”"
+          },
+          {
+            "id": "family",
+            "topic": "LOCAL_AREA",
+            "question": "家里的账一天离得开人吗？",
+            "line": "“出料那会儿最忙。她若真要去学别的，我得先把那一摞木牌认全。”"
+          }
+        ]
+      },
+      {
+        "speaker": "saien",
+        "alias": "运输工",
+        "intro": "一个年轻运输工站在空手车旁，正在清点车上的绳结。",
+        "persona": "你叫塞恩，29岁，战后少年期随亲属迁到折渡，做运输零工，租住柯芮的院子。熟悉西口道路和少数邻近商路，想取得稳定活计。了解自己迁入后的生活，不知道王国政治内情，不承诺未落实的活。",
+        "facts": [
+          {
+            "id": "saien-name",
+            "topic": "LOCAL_AREA",
+            "line": "年轻人说：“我叫塞恩，给人运货的。东边通镇里，南边是菜地路口，沿西道出去的地方就散得多了。”",
+            "introducesName": true,
+            "question": "请问怎么称呼？"
+          },
+          {
+            "id": "saien-map",
+            "topic": "LOCAL_AREA",
+            "line": "塞恩说：“我多画了一张西口简图，认不熟路的话两文可以买下。不过从这里去歇脚院、石作棚，我直接告诉你也行。”",
+            "after": "saien-name",
+            "requiresStock": true,
+            "question": "有附近的路图吗？"
+          },
+          {
+            "id": "saien-around",
+            "topic": "LOCAL_AREA",
+            "line": "他指了指院墙：“歇脚院那边是柯芮，棚子里是洛岑。南边菜地有个常送菜的娜苇，眼下这条近路走得通。”",
+            "after": "saien-name",
+            "question": "院墙那边住着谁？"
+          },
+          {
+            "id": "saien-work",
+            "topic": "WORK",
+            "line": "运输工说：“我眼下也在等货，还没接到下一趟。你可以先打听，不要把一个口头消息当成准有活干。”",
+            "question": "运货还有活吗？"
+          },
+          {
+            "id": "saien-settle",
+            "topic": "WORK",
+            "line": "他接着说：“我是战后跟亲戚搬来的，原先没有院子，也没人认识我，靠接零活和熟客的信用才在这里住下。镇上的土地和议事规矩我只知道大概。”",
+            "after": "saien-work",
+            "question": "你刚搬来时是怎么立足的？"
+          },
+          {
+            "id": "order",
+            "topic": "LOCAL_AREA",
+            "question": "你会接往东的长途货吗？",
+            "line": "“听说有人要添短驳。没见过货单，手车也经不起长道。先得问清坏了货谁赔。”"
+          },
+          {
+            "id": "risk",
+            "topic": "LOCAL_AREA",
+            "question": "怎样的价钱才值得冒险？",
+            "line": "“宁可少赚一点，得知道几趟有回头货。渡头点车的莫旬，比我早看见外地来的车。”",
+            "after": "order"
+          },
+          {
+            "id": "wood",
+            "topic": "LOCAL_AREA",
+            "question": "修车跟做木器是同一行吗？",
+            "line": "“一个要看轮子吃不吃力，一个要看榫口严不严。棚外那姑娘常问我这两样差在哪。”"
+          }
+        ],
+        "stock": "road-sketch",
+        "stockText": "车把旁挂着一张折好的简图。"
+      },
+      {
+        "speaker": "nawei",
+        "alias": "农户",
+        "intro": "一位年长农户在菜畦边整理装好的菜篮。",
+        "persona": "你叫娜苇，56岁，经营一小片农田，家里在上次大战期间供过征粮，平日向柯芮等熟户卖菜。熟悉时令、邻里和自己的战争经历，不掌握王国整体军政。没有承诺给陌生人购买或雇佣的订单。",
+        "facts": [
+          {
+            "id": "nawei-name",
+            "topic": "LOCAL_AREA",
+            "line": "农户说：“我叫娜苇。家里种点菜和粮，挑些卖给歇脚院。过了旁边那条路就是西口，不必踩进菜畦里。”",
+            "introducesName": true,
+            "question": "请问怎么称呼？"
+          },
+          {
+            "id": "nawei-supply",
+            "topic": "LOCAL_AREA",
+            "line": "娜苇说：“柯芮常来收菜，塞恩偶尔帮人运。村里人施肥、收种，各有各的事，不是所有人都在镇上做买卖。”",
+            "after": "nawei-name",
+            "question": "你平时把菜送给谁？"
+          },
+          {
+            "id": "nawei-war",
+            "topic": "WORK",
+            "line": "她说：“上一次打仗没有打到折渡，可家里交过粮，跑远路的也少了。后来道路畅通才又容易卖东西。哪边为什么开战，我当时可不知道。”",
+            "question": "打仗那几年，这里过得怎样？"
+          },
+          {
+            "id": "nawei-now",
+            "topic": "WORK",
+            "line": "娜苇说：“今天的菜是熟户订的。我不必另雇人。镇外新来的人也能做活、买卖，至于置地和议事，那得向管事的人另外问。”",
+            "after": "nawei-war",
+            "question": "今天要找帮手吗？"
+          },
+          {
+            "id": "ditch",
+            "topic": "LOCAL_AREA",
+            "question": "沟里堆着叶子，水还够吗？",
+            "line": "“水还过得来。上头那家清了自家一截，下头这弯谁出工，还没说拢。”"
+          },
+          {
+            "id": "share",
+            "topic": "LOCAL_AREA",
+            "question": "这弯沟照旧该谁清？",
+            "line": "“我家往年清到田埂。弯口几户都用，我能讲我家做过的，不能替别人应下。”",
+            "after": "ditch"
+          },
+          {
+            "id": "slip",
+            "topic": "LOCAL_AREA",
+            "question": "交粮时家里留过凭据吗？",
+            "line": "“压在箱底一张小记，只有数和经手的记号。那是我家的东西，今天不拿出来。”",
+            "after": "nawei-war"
+          }
+        ]
+      },
+      {
+        "speaker": "xupo",
+        "alias": "摊主",
+        "persona": "你叫许婆，62岁，战时给脚夫做吃食，常向老邻居娜苇买菜。替人留面子，亲见与传闻分开，不替人作保。",
+        "intro": "摊主拿筷子夹起一张饼，看看底色。",
+        "facts": [
+          {
+            "id": "xupo-name",
+            "topic": "LOCAL_AREA",
+            "question": "请问怎么称呼？",
+            "line": "“我叫许婆。”",
+            "introducesName": true
+          },
+          {
+            "id": "bread",
+            "topic": "LOCAL_AREA",
+            "question": "今天饼里夹的什么？",
+            "line": "“娜苇送来的菜。天热了得早摊凉，供菜的人要是赶不上浇水，我这儿也得换馅。”"
+          },
+          {
+            "id": "war-tea",
+            "topic": "LOCAL_AREA",
+            "question": "什么时候开始给脚夫做吃食的？",
+            "line": "“打仗那几年。有人说替人运粮拿了钱，我亲眼看见的只有他们来这里买饼。”"
+          },
+          {
+            "id": "credit",
+            "topic": "LOCAL_AREA",
+            "question": "外地人没有熟人怎么办？",
+            "line": "“先把借走的碗送回来。让人记得你和肯给你作保，中间还隔着好些顿饭。”"
+          },
+          {
+            "id": "rumour",
+            "topic": "LOCAL_AREA",
+            "question": "最近有什么车队来过？",
+            "line": "“两辆罩布车在棚边停过。我没见货单。要添人手，那是喝茶的人说的。”"
+          }
+        ]
+      },
+      {
+        "speaker": "moxun",
+        "alias": "点料人",
+        "persona": "你叫莫旬，38岁，早年帮车，现按批次交接石料，与严河、柏余、洛岑往来。只对经手车次负责，不懂石头内部。",
+        "intro": "点料人把两块木牌凑到一起核对。",
+        "facts": [
+          {
+            "id": "moxun-name",
+            "topic": "LOCAL_AREA",
+            "question": "请问怎么称呼？",
+            "line": "“我叫莫旬。”",
+            "introducesName": true
+          },
+          {
+            "id": "tag",
+            "topic": "LOCAL_AREA",
+            "question": "这两块木牌记什么？",
+            "line": "“坑位、车次和谁来接。牌子能对上是交了货，不能担保每一块都没暗裂。”"
+          },
+          {
+            "id": "bridge-age",
+            "topic": "LOCAL_AREA",
+            "question": "旧石阶为什么这么冷清？",
+            "line": "“约十年前重车多了，往桥上走省装卸。老船工广伯还在石阶那头理绳。”"
+          },
+          {
+            "id": "east",
+            "topic": "LOCAL_AREA",
+            "question": "往东的生意有准信吗？",
+            "line": "“石料往外去，铁料往里来。听过加车的风声，雇谁、几文钱，都没见写下来。”"
+          }
+        ]
+      },
+      {
+        "speaker": "yanhe",
+        "alias": "记账人",
+        "persona": "你叫严河，54岁，战时抄过转料账，今管出入料，给柯芮核过账。转抄会缺页，无权定政策或替人签约。",
+        "intro": "记账人以细绳压住一页旧账。",
+        "facts": [
+          {
+            "id": "yanhe-name",
+            "topic": "LOCAL_AREA",
+            "question": "请问怎么称呼？",
+            "line": "“我叫严河。”",
+            "introducesName": true
+          },
+          {
+            "id": "returns",
+            "topic": "LOCAL_AREA",
+            "question": "退回来的石料有什么问题？",
+            "line": "“东坑新开一层，有些开裂。退回几件，洛岑却留了两件试料。怎么挑的，我这账上可没有。”"
+          },
+          {
+            "id": "book",
+            "topic": "LOCAL_AREA",
+            "question": "旧料簿能查到石阶用的料吗？",
+            "line": "“杂记只剩一句，旧材数件，入渡阶。没写从哪儿拆的，连哪几级都不清楚。”"
+          },
+          {
+            "id": "study",
+            "topic": "LOCAL_AREA",
+            "question": "做账从何学起？",
+            "line": "“年轻时抄转料账，先学空着不填。没经手的数，猜得再像也不能落笔。”"
+          }
+        ]
+      },
+      {
+        "speaker": "baiyu",
+        "alias": "量料人",
+        "persona": "你叫柏余，55岁，从前随船配载，与广伯相识，今量料。留挑过的碎片处理争议，不能据此推断全坑。",
+        "intro": "量料人把木尺夹在胳膊下。",
+        "facts": [
+          {
+            "id": "baiyu-name",
+            "topic": "LOCAL_AREA",
+            "question": "请问怎么称呼？",
+            "line": "“我叫柏余。”",
+            "introducesName": true
+          },
+          {
+            "id": "chips",
+            "topic": "LOCAL_AREA",
+            "question": "两片碎石怎么认出是一对？",
+            "line": "“你看，两半凿眼正好合成圆窝，凿眼边的细灰带也连起来了。”"
+          },
+          {
+            "id": "bias",
+            "topic": "LOCAL_AREA",
+            "question": "架上这么多带纹的，整坑都如此吗？",
+            "line": "“碎成渣的早扫走了。我只留下能合回去、又看得清的。光数这架子，可算不出整坑。”",
+            "after": "chips"
+          },
+          {
+            "id": "load",
+            "topic": "LOCAL_AREA",
+            "question": "装船和装车有什么不同？",
+            "line": "“车看轴，船看吃水。以前广伯在阶下等，左右配得不匀，他连缆都不肯松。”"
+          },
+          {
+            "id": "origin",
+            "topic": "LOCAL_AREA",
+            "question": "同一车的零料来自同一石层吗？",
+            "line": "“零料凑够一车就走，常常混装。整板有时留凿记，零料可未必。”"
+          }
+        ]
+      },
+      {
+        "speaker": "guangbo",
+        "alias": "老船工",
+        "persona": "你叫广伯，66岁，少年收缆、成年操舟，见过征运，认识柏余。只知道早年已有一些刻痕，无法断代、释读。",
+        "intro": "老船工坐在高一级的石阶上理旧缆。",
+        "facts": [
+          {
+            "id": "guangbo-name",
+            "topic": "LOCAL_AREA",
+            "question": "请问怎么称呼？",
+            "line": "“我叫广伯。”",
+            "introducesName": true
+          },
+          {
+            "id": "rope",
+            "topic": "LOCAL_AREA",
+            "question": "铁环以前怎么用？",
+            "line": "“缆绕两道，手上留一截活头。柏余分好左右两边的货，我才放船。”"
+          },
+          {
+            "id": "marks",
+            "topic": "LOCAL_AREA",
+            "question": "石阶上的刻痕是船工刻的吗？",
+            "line": "“那排细线像是近些年记水位的。圆钝的几道，我小时候就有，谁刻的我没见过。”"
+          },
+          {
+            "id": "age",
+            "topic": "LOCAL_AREA",
+            "question": "能查出这些老石头从哪里来吗？",
+            "line": "“修阶时搬过旧料。账棚的严河收着旧纸，你可以问他。可别把石头的岁数当成刻痕的岁数。”",
+            "after": "marks"
+          },
+          {
+            "id": "boats",
+            "topic": "LOCAL_AREA",
+            "question": "战时也照常开船吗？",
+            "line": "“有时被叫去载粮，回程空着。那几趟没法接老主顾，家里就少了一份钱。”"
+          }
+        ]
+      }
+    ],
+    "frontiers": [
+      {
+        "id": "yard-paid",
+        "on": "DELIVER",
+        "target": "wedges",
+        "note": "木楔已收、款已清。不得重复交付，不代表已修缮。可延伸院落经营与维护。"
+      },
+      {
+        "id": "local-wall",
+        "on": "TALK_FACT",
+        "target": "bias",
+        "note": "延展样本选择与验证方法，不能声称已试开或证实特殊能力。"
+      },
+      {
+        "id": "local-ferry-history",
+        "on": "TALK_FACT",
+        "target": "age",
+        "note": "延展水运或登记旧材的取证方式，不断代、不赋予器物功能。"
+      },
+      {
+        "id": "local-craft",
+        "on": "TALK_FACT",
+        "target": "choice",
+        "note": "从学习和自立的困难出发，不替芙岚作决定，不承诺收徒。"
+      },
+      {
+        "id": "local-freight",
+        "on": "TALK_FACT",
+        "target": "risk",
+        "note": "补充核对运输条件的方法，不派工或假定已有订单。"
+      },
+      {
+        "id": "local-water",
+        "on": "TALK_FACT",
+        "target": "share",
+        "note": "可以了解共用水道的习惯，不裁定责任，不宣称已清沟。"
+      },
+      {
+        "id": "local-grain",
+        "on": "TALK_FACT",
+        "target": "slip",
+        "note": "从个人负担与有偿运粮的区别展开，不编造凭据数字和全镇政策。"
+      }
+    ],
+    "matters": [
+      {
+        "id": "wall",
+        "title": "院墙与试料",
+        "people": [
+          "kerui",
+          "luocen",
+          "fulan",
+          "moxun",
+          "yanhe",
+          "baiyu"
+        ],
+        "evidence": [
+          "walls",
+          "luocen-crack",
+          "pair",
+          "returns",
+          "chips",
+          "bias"
+        ],
+        "status": "院墙待修，与旧道墙分开。试料一断一整，先标后断，未检验完整料。",
+        "item": "wedges",
+        "delivered": "木楔已交付，木栏和院墙均未修好。"
+      },
+      {
+        "id": "ferry-history",
+        "title": "老渡口旧材",
+        "people": [
+          "guangbo",
+          "yanhe",
+          "moxun"
+        ],
+        "evidence": [
+          "marks",
+          "age",
+          "book",
+          "bridge-age"
+        ],
+        "status": "旧材出处与刻痕意义未查明。旧渡阶和现用桥分开。"
+      },
+      {
+        "id": "craft",
+        "title": "芙岚的选择",
+        "people": [
+          "fulan",
+          "luocen",
+          "yanhe",
+          "saien"
+        ],
+        "evidence": [
+          "future",
+          "choice",
+          "study",
+          "family",
+          "wood"
+        ],
+        "status": "芙岚在考虑记账和木作，未介绍、未签约。"
+      },
+      {
+        "id": "freight",
+        "title": "未谈妥的货运",
+        "people": [
+          "saien",
+          "moxun",
+          "xupo"
+        ],
+        "evidence": [
+          "order",
+          "risk",
+          "east",
+          "rumour"
+        ],
+        "status": "只有加车传闻，无报价和合同。"
+      },
+      {
+        "id": "water",
+        "title": "共用水沟",
+        "people": [
+          "nawei",
+          "xupo",
+          "kerui"
+        ],
+        "evidence": [
+          "ditch",
+          "share",
+          "bread"
+        ],
+        "status": "下游有泥叶，水仍可达，分工未定。"
+      },
+      {
+        "id": "grain",
+        "title": "战时粮记",
+        "people": [
+          "nawei",
+          "xupo",
+          "kerui",
+          "guangbo"
+        ],
+        "evidence": [
+          "nawei-war",
+          "slip",
+          "war-tea",
+          "loss",
+          "boats"
+        ],
+        "status": "家用粮记尚未出示。各户经历不同。"
+      }
+    ]
+  }
+}

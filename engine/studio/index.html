@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>世界书房 · Locus</title>
+  <style>
+    :root {
+      --ink: #203d35;
+      --paper: #fffefa;
+      --dim: #64736b;
+      --line: #e1e3d9;
+      --wash: #edf3ec;
+      --red: #9b462c;
+      --serif: "Songti SC", "STSong", serif;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f5f5ed;
+      color: var(--ink);
+      font:
+        14px/1.65 -apple-system,
+        BlinkMacSystemFont,
+        "PingFang SC",
+        sans-serif;
+    }
+    button,
+    select,
+    input,
+    textarea {
+      font: inherit;
+      color: inherit;
+      border: 1px solid #d8ded3;
+      border-radius: 7px;
+      padding: 8px 12px;
+      background: var(--paper);
+      min-width: 0;
+    }
+    button,
+    select {
+      cursor: pointer;
+    }
+    button:hover,
+    .selected {
+      background: var(--wash);
+      border-color: #8ba499;
+    }
+    button:disabled {
+      opacity: 0.55;
+      cursor: wait;
+    }
+    .primary {
+      color: white;
+      background: #225844;
+      border-color: #225844;
+    }
+    .primary:hover {
+      background: #163f31;
+    }
+    header,
+    .row,
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    header {
+      background: #173f35;
+      color: #fffef4;
+      padding: 15px 3.2vw;
+    }
+    header button,
+    header select {
+      background: #214b40;
+      border-color: #527267;
+      color: #fffef4;
+    }
+    header button:hover {
+      background: #315c4c;
+    }
+    .brand {
+      font: 600 22px var(--serif);
+      letter-spacing: 3px;
+      margin-right: auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand small {
+      font: 11px Georgia;
+      letter-spacing: 3px;
+      color: #dfcb99;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 230px minmax(380px, 1fr) 286px;
+      max-width: 1650px;
+      margin: 0 auto;
+      min-height: calc(100vh - 73px);
+    }
+    aside,
+    section {
+      padding: 26px 18px;
+      min-width: 0;
+    }
+    aside {
+      background: #f5f5ed;
+    }
+    section {
+      background: var(--paper);
+      border-inline: 1px solid var(--line);
+      padding: 24px clamp(20px, 3vw, 55px);
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font: 600 29px/1.5 var(--serif);
+      margin: 28px 0 8px;
+      overflow-wrap: anywhere;
+    }
+    h2 {
+      font: 600 18px var(--serif);
+      letter-spacing: 1px;
+    }
+    h3 {
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+    small,
+    .muted,
+    label {
+      font-size: 12px;
+      color: var(--dim);
+    }
+    label {
+      display: block;
+      margin: 16px 0 6px;
+    }
+    input,
+    textarea {
+      width: 100%;
+    }
+    textarea {
+      line-height: 1.85;
+      resize: vertical;
+      padding: 14px;
+      background: #fcfcf7;
+    }
+    :focus-visible {
+      outline: 2px solid #bf843b;
+      outline-offset: 2px;
+    }
+    nav {
+      border-bottom: 1px solid var(--line);
+      gap: 20px;
+    }
+    nav button {
+      background: none;
+      border: none;
+      border-radius: 0;
+      color: var(--dim);
+      padding: 8px 0 13px;
+      border-bottom: 2px solid transparent;
+    }
+    nav button.on {
+      color: var(--ink);
+      font-weight: 600;
+      border-color: var(--ink);
+    }
+    nav button:hover {
+      background: transparent;
+    }
+    .space {
+      justify-content: space-between;
+    }
+    .full {
+      width: 100%;
+    }
+    #new {
+      margin: 18px 0 10px;
+    }
+    #list,
+    #history {
+      margin-top: 16px;
+    }
+    .item {
+      text-align: left;
+      padding: 12px 10px;
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      display: block;
+      margin: 4px 0;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+    .item small {
+      display: block;
+      margin-top: 5px;
+    }
+    .item.selected {
+      border-color: #cbd9ce;
+      background: #e7eee5;
+    }
+    #history .item {
+      border-left: 2px solid #c5d3c9;
+      border-radius: 0;
+    }
+    #history .item.selected {
+      border-left-color: #276043;
+    }
+    .divider {
+      border-top: 1px solid var(--line);
+      margin: 21px 0;
+      padding-top: 18px;
+    }
+    #paper,
+    #mem,
+    #guidetext,
+    #diff,
+    #details,
+    #sources {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    #paper,
+    #diff,
+    #edit {
+      font: 17px/2.05 var(--serif);
+    }
+    #paper,
+    #diff {
+      margin: 25px 0;
+      min-height: 180px;
+    }
+    #mem,
+    #guidetext {
+      font-size: 13px;
+      line-height: 1.85;
+      margin-top: 12px;
+      max-height: 330px;
+      overflow: auto;
+    }
+    #status {
+      position: sticky;
+      top: 0;
+      background: #fff4d9;
+      color: #784b14;
+      z-index: 3;
+      padding: 10px 4%;
+      text-align: center;
+    }
+    #status:empty {
+      display: none;
+    }
+    .tag {
+      font-size: 12px;
+      color: #986637;
+      background: #f7edda;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+    #refs {
+      max-height: 240px;
+      overflow: auto;
+    }
+    #refs label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin: 7px 0;
+    }
+    input[type="checkbox"] {
+      width: 16px;
+      accent-color: #225844;
+    }
+    #topic {
+      font: 18px/1.85 var(--serif);
+      min-height: 208px;
+      margin-bottom: 16px;
+    }
+    #details {
+      background: #f3f6ef;
+      padding: 14px;
+      border-left: 3px solid #82a792;
+      margin-top: 18px;
+    }
+    #details:empty {
+      display: none;
+    }
+    ins,
+    del {
+      display: block;
+      text-decoration: none;
+      padding: 5px 9px;
+      margin-block: 4px;
+    }
+    ins {
+      background: #edf5eb;
+      color: #285639;
+    }
+    del {
+      background: #f9ece5;
+      color: #883826;
+    }
+    #accept {
+      margin-left: auto;
+    }
+    #reject {
+      color: var(--red);
+    }
+    #origin {
+      margin-top: 8px;
+    }
+    #history {
+      max-height: 48vh;
+      overflow: auto;
+    }
+    #list {
+      max-height: 57vh;
+      overflow: auto;
+    }
+    summary {
+      cursor: pointer;
+      margin: 15px 0 8px;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @media (max-width: 1040px) {
+      main {
+        grid-template-columns: 215px minmax(0, 1fr);
+      }
+      aside:last-child {
+        grid-column: 1/-1;
+        border-top: 1px solid var(--line);
+      }
+    }
+    @media (max-width: 680px) {
+      main {
+        display: block;
+      }
+      aside,
+      section {
+        padding: 20px;
+      }
+      header {
+        gap: 7px;
+      }
+      .brand {
+        width: 100%;
+      }
+      #list {
+        max-height: 165px;
+      }
+      nav {
+        gap: 16px;
+      }
+      #topic {
+        min-height: 150px;
+      }
+      #accept {
+        margin: 0;
+      }
+    }
+  </style>
+  <header>
+    <div class="brand">
+      <svg
+        width="36"
+        height="34"
+        viewBox="0 0 40 34"
+        fill="none"
+        stroke="#e3cd96"
+        stroke-width="1.6"
+      >
+        <path
+          d="M3 6q9-1 17 5 8-6 17-5v22q-9-2-17 3-8-5-17-3zM20 11v20M8 2q7 1 12 5 5-4 12-5"
+        /></svg
+      >世界书房 <small>LOCUS</small>
+    </div>
+    <select aria-label="世界线" id="book"></select
+    ><button id="add">＋ 世界线</button
+    ><select id="model" aria-label="创作模型">
+      <option value="codex">GPT-6 Luna</option>
+      <option value="antigravity">Antigravity</option>
+    </select>
+  </header>
+  <div id="status" role="status"></div>
+  <main>
+    <aside>
+      <h2>稿件目录</h2>
+      <select class="full" aria-label="目录分类" id="category">
+        <option value="">全部分类</option>
+        <option value="works">创作与修订</option>
+        <option value="baseline">创世与地区基线</option>
+        <option value="proposal">作者提案</option>
+        <option value="source">试玩与历史素材</option>
+      </select>
+      <button id="new" class="primary full">＋ 新创作</button
+      ><button id="manual" class="full">作者自写 / 录入素材</button
+      ><label for="query">检索本世界线</label
+      ><input id="query" placeholder="题名、正文、版本号…" />
+      <div id="list"></div>
+      <div class="divider">
+        <h3>试玩取材</h3>
+        <small>只读已发布批次，保存前可以编辑。</small
+        ><label
+          ><input
+            type="checkbox"
+            id="includeIntent"
+            style="width: auto"
+          />附上本批上报的玩家原话（选稿后会发给模型）</label
+        ><input id="origin" placeholder="本机试玩存档编号" /><button
+          id="load"
+          class="full"
+          style="margin-top: 8px"
+        >
+          查看建设批次
+        </button>
+        <div id="sources"></div>
+      </div>
+    </aside>
+    <section>
+      <nav>
+        <button id="write">创作</button><button id="read">阅读</button
+        ><button id="revise">作者修订</button
+        ><button id="compare">版本对照</button>
+      </nav>
+      <div id="compose">
+        <h1>这次想写些什么？</h1>
+        <p class="muted" id="context"></p>
+        <label for="topic">给天理的题意</label
+        ><textarea
+          id="topic"
+          placeholder="写下一个念头、一件往事，或只给天理一个地名。"
+        ></textarea>
+        <div class="row space">
+          <small>发给所选模型，消耗对应额度</small
+          ><button class="primary" id="generate">交给天理创作</button>
+        </div>
+        <div class="divider">
+          <h2>参考稿件</h2>
+          <p class="muted">可选。只选择想带入的版本，默认不发送全部历史。</p>
+          <label
+            ><input
+              type="checkbox"
+              id="autoRead"
+              style="width: auto"
+            />让天理按目录选读基线与审定稿（可能额外调用一次）</label
+          >
+          <div id="refs"></div>
+        </div>
+      </div>
+      <div id="reader" hidden>
+        <h1 id="title"></h1>
+        <div id="meta" class="muted"></div>
+        <div id="details"></div>
+        <article id="paper"></article>
+        <div id="review">
+          <label for="reason">审阅意见（可选）</label
+          ><textarea
+            id="reason"
+            rows="3"
+            placeholder="哪些值得保留？哪里需要调整？"
+          ></textarea>
+          <div class="row">
+            <button id="reject">不采用</button><button id="defer">暂存</button
+            ><button id="alter">改稿</button
+            ><button id="accept" class="primary">审定此稿</button>
+          </div>
+        </div>
+        <div class="divider row">
+          <button id="follow">据此续写</button
+          ><button id="download">导出正文</button>
+        </div>
+      </div>
+      <div id="editor" hidden>
+        <h1 id="edithead"></h1>
+        <p id="basis" class="muted"></p>
+        <label for="name">题名</label><input id="name" /><label for="edit"
+          >正文</label
+        ><textarea id="edit" rows="13"></textarea
+        ><label for="change">改动理由或素材出处（可选）</label
+        ><textarea id="change" rows="2"></textarea>
+        <div class="row space">
+          <label><input type="checkbox" id="issource" /> 作为参考素材</label
+          ><button id="save" class="primary">保存作者稿</button>
+        </div>
+      </div>
+      <div id="comparison" hidden>
+        <h1>版本对照</h1>
+        <div class="row">
+          <select id="from" aria-label="旧版" style="max-width: 45%"></select
+          >→<select id="to" aria-label="新版" style="max-width: 45%"></select>
+        </div>
+        <p class="muted">红色为旧文，绿色为新文。按段落比较。</p>
+        <article id="diff"></article>
+      </div>
+    </section>
+    <aside>
+      <div class="row space">
+        <h2>变迁记忆</h2>
+        <span class="tag" id="badge"></span>
+      </div>
+      <div id="mem"></div>
+      <details>
+        <summary>作者指导</summary>
+        <textarea
+          id="guide"
+          rows="5"
+          placeholder="可留空。你的指导独立保存，天理不能改写。"
+        ></textarea
+        ><button id="guideSave">保存指导</button>
+      </details>
+      <div class="row">
+        <button id="refresh">单独整理记忆</button
+        ><button id="versions">旧版</button>
+      </div>
+      <p class="muted" style="margin-top: 8px">
+        单独整理会调用模型。保存人工修订不消耗额度。
+      </p>
+      <div class="divider">
+        <h2>修订履历</h2>
+        <div id="history"></div>
+      </div>
+    </aside>
+  </main>
+  <script src="app.js"></script>
+</html>

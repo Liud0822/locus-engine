@@ -1,0 +1,28 @@
+# Environment & secrets (never commit real API keys or local credentials)
+.env
+.env.*
+!.env.example
+connection.json
+manual.json
+*.pem
+*.key
+
+# Local runtime saves, SQLite ledgers, and logs
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.log
+runs/
+.locus-*/
+
+# Dependencies & build artifacts
+node_modules/
+dist/
+coverage/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Locus 0.1 Preview — Recorded Offline Replay Demo</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 920px; margin: 0 auto; padding: 24px 16px 64px; background: #0f1115; color: #e6e8ec; line-height: 1.6; }
+  .banner { background: #2b2112; border: 1px solid #d99b26; border-radius: 8px; padding: 14px 16px; margin-bottom: 20px; color: #ffd98a; }
+  .banner strong { color: #fff; }
+  h1 { margin: 0 0 8px; font-size: 1.6rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 16px 0 24px; }
+  .card { background: #181c23; border: 1px solid #2b313d; border-radius: 8px; padding: 12px; }
+  .card .k { font-size: 0.78rem; color: #9aa4b2; }
+  .card .v { font-size: 1.05rem; font-weight: 600; margin-top: 4px; }
+  .releases { background: #151921; border: 1px solid #2b313d; border-radius: 8px; padding: 14px 16px; margin-bottom: 24px; }
+  .releases li { margin: 4px 0; font-size: 0.92rem; }
+  .controls { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; }
+  button { background: #263245; color: #e6e8ec; border: 1px solid #3c4d69; border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+  button:hover { background: #33445f; }
+  .turn { border-left: 3px solid #3b82f6; background: #161a22; padding: 10px 14px; margin-bottom: 10px; border-radius: 0 6px 6px 0; }
+  .turn.nav { border-left-color: #6b7280; opacity: 0.85; }
+  .turn.err { border-left-color: #ef4444; }
+  .meta { font-size: 0.78rem; color: #9aa4b2; margin-bottom: 4px; }
+  .act { font-weight: 600; color: #93c5fd; }
+  .rep { margin-top: 4px; color: #d1d5db; }
+</style>
+</head>
+<body>
+  <div class="banner">
+    <strong>RECORDED OFFLINE REPLAY (NOT LIVE AI) / 脱敏离线实验回放（非实时 AI 生成）</strong><br/>
+    This page replays a sanitized log from a real autonomous DeepSeek Flash run on the <code>zhedu-v2</code> sample world. No API key is required, and no live model calls are made.
+  </div>
+  <h1>Locus 0.1 Preview — Zhedu Autonomous Exploration Replay</h1>
+  <div class="grid" id="stats"></div>
+  <div class="releases">
+    <strong>Tianli Incremental World Releases (6 batches, 0 retries, 0 rollbacks):</strong>
+    <ol id="rels"></ol>
+  </div>
+  <div class="controls">
+    <button onclick="renderFilter('all')">All Turns (<span id="cnt-all"></span>)</button>
+    <button onclick="renderFilter('action')">Hide Nav</button>
+    <button onclick="renderFilter('err')">Only 422 / Unexecuted</button>
+  </div>
+  <div id="log"></div>
+<script>
+const DATA = {"notice":"Recorded offline replay from a sanitized DeepSeek Flash autonomous test run (zhedu-v2). Not live AI generation.","stats":{"world":"zhedu-v2 (Zhedu Town)","model":"deepseek-v4-flash (Player, NPC, Gate, Builder)","decisions":144,"successfulSteps":114,"unexecuted422":6,"batchesPublished":6,"distinctLocationsVisited":7,"newLocationCreated":"东坑新层口 (East Pit New Seam Entrance)","estimatedTotalCostCNY":"¥0.82 (~$0.11 USD)"},"releases":[{"batch":1,"detail":"0 条路 · 3 个互动 · 0 处描述更新"},{"batch":2,"detail":"0 条路 · 4 个互动 · 0 处描述更新"},{"batch":3,"detail":"0 条路 · 3 个互动 · 1 处描述更新"},{"batch":4,"detail":"0 条路 · 3 个互动 · 0 处描述更新"},{"batch":5,"detail":"0 条路 · 2 个互动 · 0 处描述更新"},{"batch":6,"detail":"地点 东坑新层口 · 1 条路 · 2 个互动 · 0 处描述更新"}],"turns":[{"step":1,"op":"pick","action":"","reply":""},{"step":2,"op":"pick","action":"","reply":""},{"step":3,"op":"pick","action":"","reply":""},{"step":4,"op":"say","action":"","reply":""},{"step":5,"op":"say","action":"","reply":""},{"step":6,"op":"pick","action":"","reply":""},{"step":7,"op":"say","action":"","reply":""},{"step":8,"op":"pick","action":"","reply":""},{"step":9,"op":"pick","action":"","reply":""},{"step":10,"op":"pick","action":"","reply":""},{"step":11,"op":"say","action":"","reply":""},{"step":12,"op":"say","action":"","reply":""},{"step":13,"op":"say","action":"","reply":""},{"step":14,"op":"say","action":"","reply":""},{"step":15,"op":"say","action":"","reply":""},{"step":16,"op":"say","action":"","reply":""},{"step":17,"op":"say","action":"","reply":""},{"step":18,"op":"say","action":"","reply":""},{"step":19,"op":"say","action":"","reply":""},{"step":20,"op":"say","action":"","reply":""},{"step":21,"op":"say","action":"","reply":""},{"step":22,"op":"say","action":"","reply":""},{"step":23,"op":"pick","action":"","reply":""},{"step":24,"op":"pick","action":"","reply":""},{"step":25,"op":"pick","action":"","reply":""},{"step":26,"op":"say","action":"","reply":""},{"step":27,"op":"say","action":"","reply":""},{"step":28,"op":"say","action":"","reply":""},{"step":29,"op":"say","action":"","reply":""},{"step":30,"op":"say","action":"","reply":""},{"step":31,"op":"pick","action":"","reply":""},{"step":32,"op":"pick","action":"","reply":""},{"step":33,"op":"pick","action":"","reply":""},{"step":34,"op":"say","action":"","reply":""},{"step":35,"op":"say","action":"","reply":""},{"step":36,"op":"say","action":"","reply":""},{"step":37,"op":"pick","action":"","reply":""},{"step":38,"op":"pick","action":"","reply":""},{"step":39,"op":"pick","action":"","reply":""},{"step":40,"op":"pick","action":"","reply":""},{"step":41,"op":"pick","action":"","reply":""},{"step":42,"op":"pick","action":"","reply":""},{"step":43,"op":"say","action":"","reply":""},{"step":44,"op":"pick","action":"","reply":""},{"step":45,"op":"say","action":"","reply":""},{"step":46,"op":"pick","action":"","reply":""},{"step":47,"op":"pick","action":"","reply":""},{"step":48,"op":"pick","action":"","reply":""},{"step":49,"op":"say","action":"","reply":""},{"step":50,"op":"pick","action":"","reply":""},{"step":51,"op":"pick","action":"","reply":""},{"step":52,"op":"pick","action":"","reply":""},{"step":53,"op":"pick","action":"","reply":""},{"step":54,"op":"pick","action":"","reply":""},{"step":55,"op":"pick","action":"","reply":""},{"step":56,"op":"pick","action":"","reply":""},{"step":57,"op":"pick","action":"","reply":""},{"step":58,"op":"say","action":"","reply":""},{"step":59,"op":"say","action":"","reply":""},{"step":60,"op":"say","action":"","reply":""},{"step":61,"op":"say","action":"","reply":""},{"step":62,"op":"say","action":"","reply":""},{"step":63,"op":"say","action":"","reply":""},{"step":64,"op":"say","action":"","reply":""},{"step":65,"op":"say","action":"","reply":""},{"step":66,"op":"say","action":"","reply":""},{"step":67,"op":"say","action":"","reply":""},{"step":68,"op":"pick","action":"","reply":""},{"step":69,"op":"pick","action":"","reply":""},{"step":70,"op":"pick","action":"","reply":""},{"step":71,"op":"pick","action":"","reply":""},{"step":72,"op":"pick","action":"","reply":""},{"step":73,"op":"say","action":"","reply":""},{"step":74,"op":"say","action":"","reply":""},{"step":75,"op":"say","action":"","reply":""},{"step":76,"op":"say","action":"","reply":""},{"step":77,"op":"pick","action":"","reply":""},{"step":78,"op":"pick","action":"","reply":""},{"step":79,"op":"pick","action":"","reply":""},{"step":80,"op":"pick","action":"","reply":""},{"step":81,"op":"pick","action":"","reply":""},{"step":82,"op":"pick","action":"","reply":""},{"step":83,"op":"pick","action":"","reply":""},{"step":84,"op":"pick","action":"","reply":""},{"step":85,"op":"say","action":"","reply":""},{"step":86,"op":"say","action":"","reply":""},{"step":87,"op":"say","action":"","reply":""},{"step":88,"op":"say","action":"","reply":""},{"step":89,"op":"act","action":"","reply":""},{"step":90,"op":"pick","action":"","reply":""},{"step":91,"op":"say","action":"","reply":""},{"step":92,"op":"say","action":"","reply":""},{"step":93,"op":"say","action":"","reply":""},{"step":94,"op":"say","action":"","reply":""},{"step":95,"op":"act","action":"","reply":""},{"step":96,"op":"say","action":"","reply":""},{"step":97,"op":"pick","action":"","reply":""},{"step":98,"op":"pick","action":"","reply":""},{"step":99,"op":"pick","action":"","reply":""},{"step":100,"op":"pick","action":"","reply":""},{"step":101,"op":"pick","action":"","reply":""},{"step":102,"op":"pick","action":"","reply":""},{"step":103,"op":"pick","action":"","reply":""},{"step":104,"op":"pick","action":"","reply":""},{"step":105,"op":"pick","action":"","reply":""},{"step":106,"op":"pick","action":"","reply":""},{"step":107,"op":"pick","action":"","reply":""},{"step":108,"op":"pick","action":"","reply":""},{"step":109,"op":"say","action":"","reply":""},{"step":110,"op":"pick","action":"","reply":""},{"step":111,"op":"pick","action":"","reply":""},{"step":112,"op":"say","action":"","reply":""},{"step":113,"op":"say","action":"","reply":""},{"step":114,"op":"say","action":"","reply":""},{"step":115,"op":"say","action":"","reply":""},{"step":116,"op":"act","action":"","reply":""},{"step":117,"op":"say","action":"","reply":""},{"step":118,"op":"pick","action":"","reply":""},{"step":119,"op":"pick","action":"","reply":""},{"step":120,"op":"pick","action":"","reply":""},{"step":121,"op":"pick","action":"","reply":""},{"step":122,"op":"pick","action":"","reply":""},{"step":123,"op":"pick","action":"","reply":""},{"step":124,"op":"say","action":"","reply":""},{"step":125,"op":"pick","action":"","reply":""},{"step":126,"op":"pick","action":"","reply":""},{"step":127,"op":"say","action":"","reply":""},{"step":128,"op":"say","action":"","reply":""},{"step":129,"op":"pick","action":"","reply":""},{"step":130,"op":"pick","action":"","reply":""},{"step":131,"op":"pick","action":"","reply":""},{"step":132,"op":"pick","action":"","reply":""},{"step":133,"op":"pick","action":"","reply":""},{"step":134,"op":"say","action":"","reply":""},{"step":135,"op":"say","action":"","reply":""},{"step":136,"op":"say","action":"","reply":""},{"step":137,"op":"pick","action":"","reply":""},{"step":138,"op":"pick","action":"","reply":""},{"step":139,"op":"pick","action":"","reply":""},{"step":140,"op":"say","action":"","reply":""},{"step":141,"op":"say","action":"","reply":""},{"step":142,"op":"say","action":"","reply":""},{"step":143,"op":"pick","action":"","reply":""},{"step":144,"op":"pick","action":"","reply":""}]};
+const sEl = document.getElementById("stats");
+for (const [k, v] of Object.entries(DATA.stats)) {
+  const d = document.createElement("div");
+  d.className = "card";
+  d.innerHTML = "<div class=k></div><div class=v></div>";
+  d.querySelector(".k").textContent = k;
+  d.querySelector(".v").textContent = String(v);
+  sEl.appendChild(d);
+}
+const rEl = document.getElementById("rels");
+for (const r of DATA.releases) {
+  const li = document.createElement("li");
+  li.textContent = "Batch " + r.batch + ": " + r.detail;
+  rEl.appendChild(li);
+}
+document.getElementById("cnt-all").textContent = String(DATA.turns.length);
+function renderFilter(mode) {
+  const log = document.getElementById("log");
+  log.innerHTML = "";
+  for (const t of DATA.turns) {
+    const isNav = t.status === "NAV";
+    const isErr = t.status && t.status.startsWith("HTTP-");
+    if (mode === "action" && isNav) continue;
+    if (mode === "err" && !isErr) continue;
+    const div = document.createElement("div");
+    div.className = "turn" + (isNav ? " nav" : isErr ? " err" : "");
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    meta.textContent = "#" + t.step + " · " + t.status + (t.op ? " · " + t.op : "");
+    const act = document.createElement("div");
+    act.className = "act";
+    act.textContent = t.action;
+    const rep = document.createElement("div");
+    rep.className = "rep";
+    rep.textContent = t.reply;
+    div.append(meta, act, rep);
+    log.appendChild(div);
+  }
+}
+renderFilter("all");
+</script>
+</body>
+</html>
